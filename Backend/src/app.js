@@ -18,17 +18,7 @@ app.disable('x-powered-by');
 app.set('trust proxy', env.isProd ? 1 : false);
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } })); // allow the SPA to show /uploads images
-app.use(
-  cors({
-    origin(origin, cb) {
-      if (!origin || env.CLIENT_URL.includes(origin)) return cb(null, true);
-      return cb(new Error(`Origin ${origin} is not allowed by CORS`));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
-  })
-);
+app.use(cors());
 if (!env.isTest) app.use(morgan(env.isProd ? 'combined' : 'dev'));
 
 app.use(express.json({ limit: '1mb' }));
